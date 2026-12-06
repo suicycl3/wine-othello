@@ -1,0 +1,1144 @@
+# English translation. msgid is the original Japanese text in the scripts.
+msgid ""
+msgstr ""
+"Project-Id-Version: wine-othello\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: scripts\credits.gd
+msgid "クレジット"
+msgstr "Credits"
+
+#: scripts\cutin.gd
+msgid "かんぱーい！"
+msgstr "Cheers!"
+
+#: scripts\cutin.gd
+msgid "かんぱ〜い♪"
+msgstr "Cheeers~♪"
+
+#: scripts\cutin.gd
+msgid "かんぱぁ〜い！！"
+msgstr "CHEEEERS!!"
+
+#: scripts\cutin.gd
+msgid "この手で相手が飲む量が2倍"
+msgstr "Opponent drinks double this turn"
+
+#: scripts\cutin.gd
+msgid "底なし！"
+msgstr "Bottomless!"
+
+#: scripts\cutin.gd
+msgid "まだまだ飲むよ〜"
+msgstr "I can keep going~"
+
+#: scripts\cutin.gd
+msgid "とまんないっ！！"
+msgstr "Can't stop!!"
+
+#: scripts\cutin.gd
+msgid "2回続けて打つ"
+msgstr "Take two turns in a row"
+
+#: scripts\cutin.gd
+msgid "もーらい！"
+msgstr "Mine!"
+
+#: scripts\cutin.gd
+msgid "注ぎ替え〜♪"
+msgstr "Pour over~♪"
+
+#: scripts\cutin.gd
+msgid "それ、あたしのぉ！"
+msgstr "That one's mine!"
+
+#: scripts\cutin.gd
+msgid "グラス1つを自分の色に"
+msgstr "Turn one glass to your color"
+
+#: scripts\cutin.gd
+msgid "いただき！"
+msgstr "Thanks!"
+
+#: scripts\cutin.gd
+msgid "いただき〜♪"
+msgstr "Thaanks~♪"
+
+#: scripts\cutin.gd
+msgid "いただきぃ！！"
+msgstr "Thanks a lot!!"
+
+#: scripts\cutin.gd
+msgid "%sの%s"
+msgstr "%s's %s"
+
+#: scripts\cutin.gd
+msgid "あなた"
+msgstr "You"
+
+#: scripts\main.gd
+msgid "基本はオセロ"
+msgstr "Othello basics"
+
+#: scripts\main.gd
+msgid "相手のグラスをはさむと、自分の色に変わる。\n裏返されたグラスは、持ち主が飲み干す。\n飲むほど「酔い」がたまっていく。\n\n【勝ち方】\n・相手の酔いを100%にして、酔いつぶす\n・つぶれないまま終局したら、グラスが多い方\n　（同じ数なら、酔っていない方）\n\n置ける場所がないときはパス。"
+msgstr "Trap your opponent's glasses between yours to turn them your color.\nA flipped glass gets drunk by its owner.\nThe more you drink, the more drunk you get.\n\n[How to win]\n- Raise your opponent's drunkenness to 100% and knock them out\n- If nobody passes out, whoever has more glasses wins\n  (tie: the less drunk side wins)\n\nPass when you have no place to put a glass."
+
+#: scripts\main.gd
+msgid "酔うとどうなる？"
+msgstr "What happens when you're drunk?"
+
+#: scripts\main.gd
+msgid "少し酔うと技が使える。酔いすぎると危ない。\n\n30%〜　技が順に使えるようになる\n80%〜　置ける場所のヒントが消える\n100%　　酔いつぶれて負け\n\n酔うほど視界がゆれて、二重に見える。\nロゼも酔うほど打ち間違える。\nあなたの酔いは左下、ロゼの酔いは左上に出る。"
+msgstr "A little buzz unlocks skills. Too drunk is dangerous.\n\n30%+   Skills unlock one by one\n80%+   Move hints disappear\n100%   You pass out and lose\n\nThe drunker you are, the more your vision sways and doubles.\nRose also makes mistakes the drunker she gets.\nYour drunkenness is at the bottom left, Rose's at the top left."
+
+#: scripts\main.gd
+msgid "技"
+msgstr "Skills"
+
+#: scripts\main.gd
+msgid "左下のボタンで選んでから打つ。1手番に1つ。\n使うと自分の酔いも増える。\n\n乾杯（30%〜・酔い+3%）\n　この手でロゼが飲む量が2倍\n底なし（50%〜・酔い+15%）\n　2回続けて打てる\n注ぎ替え（70%〜・酔い+12%）\n　角以外の相手のグラス1つを奪ってから打つ"
+msgstr "Pick a skill with the buttons at the bottom left, then place. One per turn.\nUsing one makes you drunker too.\n\nCheers (30%+ / drunk +3%)\n  Rose drinks double this turn\nBottomless (50%+ / drunk +15%)\n  Take two turns in a row\nPour Over (70%+ / drunk +12%)\n  Steal one non-corner glass, then place"
+
+#: scripts\main.gd
+msgid "六杯勝負"
+msgstr "Six-Glass Match"
+
+#: scripts\main.gd
+msgid "ロゼと6回対戦して、全部勝てばクリア。\n1回でも負けたら終了。引き分けは再戦。\n\n・最初に使える技は「乾杯」だけ\n・勝つたびに、ご褒美を1つ選んで強くなる\n・酔いは一部が次の対戦に残る\n・途中でやめても「続きから」で再開できる\n\nクリア後は、やりこみ用の「酔度」が選べる。\n「単発」は1回だけの対戦で、技が全部使える。"
+msgstr "Play Rose six times. Win them all to clear.\nOne loss ends the run. A draw means a rematch.\n\n- You start with only \"Cheers\"\n- After each win, pick one reward to get stronger\n- Some drunkenness carries into the next match\n- Quit anytime and resume with \"Continue\"\n\nAfter clearing, you can pick a harder \"Proof\".\n\"Quick Match\" is a single game with every skill available."
+
+#: scripts\main.gd
+msgid "操作"
+msgstr "Controls"
+
+#: scripts\main.gd
+msgid "左クリック　　　グラスを置く・ボタンを押す\nマスに合わせる　飲ませる量が分かる\n右クリック／Esc　選んだ技を取り消す\n\nロゼが技を使うときは、前の手番に予告が出る。\nカットインはクリックで早送りできる。\n（タイトルの「設定」で切ることもできる）"
+msgstr "Left click   Place a glass / press buttons\nHover a cell   See how much she'd drink\nRight click / Esc   Cancel the chosen skill\n\nWhen Rose uses a skill, she warns you the turn before.\nClick to fast-forward cut-ins.\n(You can also turn them off in Settings)"
+
+#: scripts\main.gd
+msgid "お酒は楽しく、ほどほどに！\n\n・お酒は20歳になってから\n・無理に飲まない、飲ませない\n・合間にお水もわすれずに\n・飲んだら運転しない\n\nこのゲームはフィクションです。\nロゼの飲み方は、まねしないでね。"
+msgstr "Drink responsibly and have fun!\n\n- Only drink once you're of legal age\n- Never force anyone to drink, or push yourself\n- Drink water in between\n- Never drive after drinking\n\nThis game is fiction.\nDon't copy how Rose drinks."
+
+#: scripts\main.gd
+msgid "このグラスを奪う　%sが1杯"
+msgstr "Steal this glass: %s drinks 1"
+
+#: scripts\main.gd
+msgid "ここに置くと %d杯飲ませる（+%d%%）"
+msgstr "Place here: opponent drinks %d (+%d%%)"
+
+#: scripts\main.gd
+msgid "わかった！　はじめる"
+msgstr "Got it! Let's start"
+
+#: scripts\main.gd
+msgid "ワインオセロ"
+msgstr "Wine Othello"
+
+#: scripts\main.gd
+msgid "続きから（%s　%d杯目）"
+msgstr "Continue (%s, Glass %d)"
+
+#: scripts\main.gd
+msgid "六杯勝負（%s・酔度%d）"
+msgstr "Six-Glass Match (%s, Proof %d)"
+
+#: scripts\main.gd
+msgid "もっと遊ぶ人向け: 酔度%s　切り替え"
+msgstr "For more play: Proof %s (switch)"
+
+#: scripts\main.gd
+msgid "なし"
+msgstr "None"
+
+#: scripts\main.gd
+msgid "\n酔度%d\n%s%s"
+msgstr "\nProof %d\n%s%s"
+
+#: scripts\main.gd
+msgid "\n（下の酔度の条件も有効）"
+msgstr "\n(Lower Proof rules also apply)"
+
+#: scripts\main.gd
+msgid "単発 6×6"
+msgstr "Quick 6×6"
+
+#: scripts\main.gd
+msgid "単発 8×8"
+msgstr "Quick 8×8"
+
+#: scripts\main.gd
+msgid "遊び方"
+msgstr "How to Play"
+
+#: scripts\main.gd
+msgid "対戦履歴"
+msgstr "Match History"
+
+#: scripts\main.gd
+msgid "思い出"
+msgstr "Memories"
+
+#: scripts\main.gd
+msgid "設定"
+msgstr "Settings"
+
+#: scripts\main.gd
+msgid "ゲームを終了"
+msgstr "Quit Game"
+
+#: scripts\main.gd
+msgid "最後の結末"
+msgstr "Final Ending"
+
+#: scripts\main.gd
+msgid "%d杯目"
+msgstr "Glass %d"
+
+#: scripts\main.gd
+msgid "%s　%s"
+msgstr "%s  %s"
+
+#: scripts\main.gd
+msgid "タイトルへ"
+msgstr "Back to Title"
+
+#: scripts\main.gd
+msgid "思い出　%d / %d"
+msgstr "Memories  %d / %d"
+
+#: scripts\main.gd
+msgid "思い出へ戻る"
+msgstr "Back to Memories"
+
+#: scripts\main.gd
+msgid "前へ"
+msgstr "Prev"
+
+#: scripts\main.gd
+msgid "次へ"
+msgstr "Next"
+
+#: scripts\main.gd
+msgid "遊び方 %d/%d　%s\n\n%s"
+msgstr "How to Play %d/%d  %s\n\n%s"
+
+#: scripts\main.gd
+msgid "技のカットイン: %s"
+msgstr "Skill cut-ins: %s"
+
+#: scripts\main.gd
+msgid "あり"
+msgstr "On"
+
+#: scripts\main.gd
+msgid "戻る"
+msgstr "Back"
+
+#: scripts\main.gd
+msgid "音量"
+msgstr "Volume"
+
+#: scripts\main.gd
+msgid "ミュート"
+msgstr "Mute"
+
+#: scripts\main.gd
+msgid "ミュート中"
+msgstr "Muted"
+
+#: scripts\main.gd
+msgid "言語 / Language"
+msgstr "Language / 言語"
+
+#: scripts\main.gd
+msgid "もう一度、六杯勝負"
+msgstr "Six-Glass Match again"
+
+#: scripts\main.gd
+msgid "新しい方へ"
+msgstr "Newer"
+
+#: scripts\main.gd
+msgid "古い方へ"
+msgstr "Older"
+
+#: scripts\main.gd
+msgid "対戦履歴　%d / %d\n%s"
+msgstr "Match History  %d / %d\n%s"
+
+#: scripts\main.gd
+msgid "対戦履歴へ戻る"
+msgstr "Back to History"
+
+#: scripts\main.gd
+msgid "%s　単発 %d×%d\n%s\n赤 %d － 白 %d\nあなたの酔い %d%%　%sの酔い %d%%\n飲ませた %d杯　飲んだ %d杯　技 %d回"
+msgstr "%s  Quick %d×%d\n%s\nRed %d - White %d\nYour drunk %d%%  %s's drunk %d%%\nDrinks dealt %d  taken %d  Skills used %d"
+
+#: scripts\main.gd
+msgid "日時なし"
+msgstr "No date"
+
+#: scripts\main.gd
+msgid "クリア"
+msgstr "Cleared"
+
+#: scripts\main.gd
+msgid "%d杯目で終了"
+msgstr "Ended at Glass %d"
+
+#: scripts\main.gd
+msgid "%s　六杯勝負 %s　%s"
+msgstr "%s  Six-Glass %s  %s"
+
+#: scripts\main.gd
+msgid "%s　単発 %d×%d　%s"
+msgstr "%s  Quick %d×%d  %s"
+
+#: scripts\main.gd
+msgid "引き分け"
+msgstr "Draw"
+
+#: scripts\main.gd
+msgid "%s（%s）"
+msgstr "%s (%s)"
+
+#: scripts\main.gd
+msgid "勝ち"
+msgstr "Win"
+
+#: scripts\main.gd
+msgid "負け"
+msgstr "Loss"
+
+#: scripts\main.gd
+msgid "六杯勝負 %d回（クリア %d回）　単発 %d局（%d勝 %d敗）"
+msgstr "Six-Glass: %d runs (%d cleared)  Quick: %d games (%dW %dL)"
+
+#: scripts\main.gd
+msgid "中断中の勝負は消えます"
+msgstr "Your saved run will be erased"
+
+#: scripts\main.gd
+msgid "新しく始める"
+msgstr "Start new"
+
+#: scripts\main.gd
+msgid "%s　先手: %s"
+msgstr "%s  First: %s"
+
+#: scripts\main.gd
+msgid "%s　%s\n%d×%d"
+msgstr "%s  %s\n%d×%d"
+
+#: scripts\main.gd
+msgid "　"
+msgstr " "
+
+#: scripts\main.gd
+msgid "あなた: 酔い%d%%　技 %s"
+msgstr "You: drunk %d%%  Skills: %s"
+
+#: scripts\main.gd
+msgid "・"
+msgstr ", "
+
+#: scripts\main.gd
+msgid "　肝臓%d"
+msgstr "  Liver %d"
+
+#: scripts\main.gd
+msgid "　チーズ%d個"
+msgstr "  Cheese ×%d"
+
+#: scripts\main.gd
+msgid "単発　%d×%d"
+msgstr "Quick  %d×%d"
+
+#: scripts\main.gd
+msgid "飛ばす"
+msgstr "Skip"
+
+#: scripts\main.gd
+msgid "タイトルへ（自動保存）"
+msgstr "Back to Title (autosave)"
+
+#: scripts\main.gd
+msgid "%s　%s\n\n%s"
+msgstr "%s  %s\n\n%s"
+
+#: scripts\main.gd
+msgid "居酒屋"
+msgstr "Izakaya"
+
+#: scripts\main.gd
+msgid "ロゼの部屋"
+msgstr "Rose's Room"
+
+#: scripts\main.gd
+msgid "%s　%s\n%s\n\n盤 %d×%d　先手 %s　%sの技: %s\n%s"
+msgstr "%s  %s\n%s\n\nBoard %d×%d  First: %s  %s's skills: %s\n%s"
+
+#: scripts\main.gd
+msgid "対局を始める"
+msgstr "Start Match"
+
+#: scripts\main.gd
+msgid "中断してタイトルへ（自動保存）"
+msgstr "Pause and go to Title (autosave)"
+
+#: scripts\main.gd
+msgid "タイトルへ（単発は保存しない）"
+msgstr "Back to Title (Quick games aren't saved)"
+
+#: scripts\main.gd
+msgid "チーズを食べた。次の%d回は飲む量が半分"
+msgstr "Ate the cheese. Your next %d drinks are halved"
+
+#: scripts\main.gd
+msgid "%sはパス"
+msgstr "%s passes"
+
+#: scripts\main.gd
+msgid "置けないのでパス"
+msgstr "No moves, so you pass"
+
+#: scripts\main.gd
+msgid "注ぎ替える相手のグラスを選んでください"
+msgstr "Pick an opponent's glass to pour over"
+
+#: scripts\main.gd
+msgid "あなたの番（赤ワイン）"
+msgstr "Your turn (red wine)"
+
+#: scripts\main.gd
+msgid "あなたの番（酔ってヒントが見えない…）"
+msgstr "Your turn (too drunk to see hints…)"
+
+#: scripts\main.gd
+msgid "%s！ 置く場所を選んでください"
+msgstr "%s! Choose where to place"
+
+#: scripts\main.gd
+msgid "%sの番（白ワイン）"
+msgstr "%s's turn (white wine)"
+
+#: scripts\main.gd
+msgid "%sが %d 杯飲んだ"
+msgstr "%s drank %d glass(es)"
+
+#: scripts\main.gd
+msgid "注ぎ替え！ %sが 1 杯飲んだ"
+msgstr "Pour Over! %s drank 1 glass"
+
+#: scripts\main.gd
+msgid "赤 %d － 白 %d"
+msgstr "Red %d - White %d"
+
+#: scripts\main.gd
+msgid "%sが酔いつぶれた！\nあなたの勝ち"
+msgstr "%s passed out!\nYou win"
+
+#: scripts\main.gd
+msgid "あなたは酔いつぶれた…\n%sの勝ち"
+msgstr "You passed out…\n%s wins"
+
+#: scripts\main.gd
+msgid "\n同数、酔いが低い側の勝ち"
+msgstr "\nTied: the less drunk side wins"
+
+#: scripts\main.gd
+msgid "\nあなたの勝ち"
+msgstr "\nYou win"
+
+#: scripts\main.gd
+msgid "\n%sの勝ち"
+msgstr "\n%s wins"
+
+#: scripts\main.gd
+msgid "\n引き分け"
+msgstr "\nDraw"
+
+#: scripts\main.gd
+msgid "ゲーム終了"
+msgstr "Game over"
+
+#: scripts\main.gd
+msgid "6×6でもう一杯"
+msgstr "Another round (6×6)"
+
+#: scripts\main.gd
+msgid "8×8でもう一杯"
+msgstr "Another round (8×8)"
+
+#: scripts\main.gd
+msgid "\n酔いが一部残る　%d%% → %d%%"
+msgstr "\nSome drunkenness lingers: %d%% → %d%%"
+
+#: scripts\main.gd
+msgid "ひと休み"
+msgstr "Take a break"
+
+#: scripts\main.gd
+msgid "\n「引き分け？ じゃあもう一回！」"
+msgstr "\n\"A draw? Then again!\""
+
+#: scripts\main.gd
+msgid "再戦"
+msgstr "Rematch"
+
+#: scripts\main.gd
+msgid "\nもっと遊びたい人向けに、酔度%dが選べるようになった"
+msgstr "\nProof %d is now available for those who want more"
+
+#: scripts\main.gd
+msgid "%s\n%sクリア！%s"
+msgstr "%s\n%s cleared!%s"
+
+#: scripts\main.gd
+msgid "つづける"
+msgstr "Continue"
+
+#: scripts\main.gd
+msgid "%s\n（%d杯目で終了）"
+msgstr "%s\n(Ended at Glass %d)"
+
+#: scripts\main.gd
+msgid "リザルトを見る"
+msgstr "View Results"
+
+#: scripts\main.gd
+msgid "ご褒美を選ぶ"
+msgstr "Choose a Reward"
+
+#: scripts\main.gd
+msgid "ロゼからのご褒美を1つ\n%s"
+msgstr "Pick one reward from Rose\n%s"
+
+#: scripts\main.gd
+msgid "しらふ"
+msgstr "Sober"
+
+#: scripts\main.gd
+msgid "べろべろ"
+msgstr "Hammered"
+
+#: scripts\main.gd
+msgid "ほろ酔い"
+msgstr "Tipsy"
+
+#: scripts\main.gd
+msgid "グラス %d　%s"
+msgstr "Glasses %d  %s"
+
+#: scripts\main.gd
+msgid "使う技: %s"
+msgstr "Skills: %s"
+
+#: scripts\main.gd
+msgid "%sが解禁"
+msgstr "%s unlocks"
+
+#: scripts\main.gd
+msgid "ヒントが消える"
+msgstr "Hints vanish"
+
+#: scripts\main.gd
+msgid "ヒントが見えない！"
+msgstr "Can't see hints!"
+
+#: scripts\main.gd
+msgid "次: %d%%で%s"
+msgstr "Next at %d%%: %s"
+
+#: scripts\main.gd
+msgid "予告: 次の手で%s"
+msgstr "Warning: next turn, %s"
+
+#: scripts\main.gd
+msgid "使うと酔い+%d%%"
+msgstr "Drunk +%d%% on use"
+
+#: scripts\main.gd
+msgid "%d%%で解禁"
+msgstr "Unlocks at %d%%"
+
+#: scripts\main.gd
+msgid "酔いつぶれるので不可"
+msgstr "Would knock you out"
+
+#: scripts\main.gd
+msgid "%s%s　%s"
+msgstr "%s%s  %s"
+
+#: scripts\main.gd
+msgid "チーズ効果中（残り%d回）"
+msgstr "Cheese active (%d left)"
+
+#: scripts\main.gd
+msgid "チーズを食べる（%d個）"
+msgstr "Eat cheese (%d)"
+
+#: scripts\main.gd
+msgid "ロゼ（白ワイン）"
+msgstr "Rose (white wine)"
+
+#: scripts\main.gd
+msgid "あなた（赤ワイン）"
+msgstr "You (red wine)"
+
+#: scripts\match.gd
+msgid "乾杯"
+msgstr "Cheers"
+
+#: scripts\match.gd
+msgid "底なし"
+msgstr "Bottomless"
+
+#: scripts\match.gd
+msgid "注ぎ替え"
+msgstr "Pour Over"
+
+#: scripts\match.gd
+msgid "角以外の相手のグラス1つを自分の色に"
+msgstr "Turn one non-corner opponent glass to your color"
+
+#: scripts\opponent.gd
+msgid "ロゼ"
+msgstr "Rose"
+
+#: scripts\opponent.gd
+msgid "よーし、飲みなおそっか！"
+msgstr "Alright, let's drink some more!"
+
+#: scripts\opponent.gd
+msgid "今日はとことん付き合ってもらうからね？"
+msgstr "You're staying with me all night, got it?"
+
+#: scripts\opponent.gd
+msgid "やった！ それ全部きみの分ね。"
+msgstr "Yes! All of those are yours."
+
+#: scripts\opponent.gd
+msgid "ほらほら、飲んで飲んで〜。"
+msgstr "Drink up, drink up~."
+
+#: scripts\opponent.gd
+msgid "いい眺め〜。"
+msgstr "Nice view~."
+
+#: scripts\opponent.gd
+msgid "うわ、こんなに！？"
+msgstr "Whoa, that many!?"
+
+#: scripts\opponent.gd
+msgid "やるじゃん。いただきま〜す。"
+msgstr "Not bad. Bottoms up~."
+
+#: scripts\opponent.gd
+msgid "おいしいけど、くやし〜！"
+msgstr "Tasty, but so annoying!"
+
+#: scripts\opponent.gd
+msgid "このくらい余裕余裕。"
+msgstr "Easy, easy."
+
+#: scripts\opponent.gd
+msgid "かんぱーい。"
+msgstr "Cheers."
+
+#: scripts\opponent.gd
+msgid "角、もーらい！"
+msgstr "Corner's mine!"
+
+#: scripts\opponent.gd
+msgid "あー！ そこ取っちゃうの！？"
+msgstr "Aah! You're taking that one!?"
+
+#: scripts\opponent.gd
+msgid "置けないや。どーぞ続けて。"
+msgstr "Can't move. Go ahead."
+
+#: scripts\opponent.gd
+msgid "置けないの？ じゃ、あたしの番ね。"
+msgstr "Can't move? Then it's my turn."
+
+#: scripts\opponent.gd
+msgid "なんか、ほっぺ熱くなってきたかも。"
+msgstr "My cheeks are getting warm…"
+
+#: scripts\opponent.gd
+msgid "あれぇ？ マスが二重に見える〜。"
+msgstr "Huh? The squares look doubled~."
+
+#: scripts\opponent.gd
+msgid "あたしの勝ち！ また飲もうね〜。"
+msgstr "I win! Let's drink again~."
+
+#: scripts\opponent.gd
+msgid "負けた〜！ 次は絶対酔わせるから。"
+msgstr "I lost~! Next time I'll get you drunk for sure."
+
+#: scripts\opponent.gd
+msgid "引き分けじゃん。もう一杯いっとく？"
+msgstr "A draw. Another round?"
+
+#: scripts\opponent.gd
+msgid "ぴったり同じ！ でも、きみのほうがふらふらだね。あたしの勝ち〜。"
+msgstr "Dead even! But you're the wobblier one. I win~."
+
+#: scripts\opponent.gd
+msgid "おんなじかぁ……きみ、まだしゃんとしてるね。負けた！"
+msgstr "A tie, huh… you're still standing straight. I lost!"
+
+#: scripts\opponent.gd
+msgid "次、乾杯いっちゃうからね〜。"
+msgstr "Next up, I'm doing Cheers~."
+
+#: scripts\opponent.gd
+msgid "次、底なしいくからね。止まんないよ〜？"
+msgstr "Next is Bottomless. I won't stop~?"
+
+#: scripts\opponent.gd
+msgid "そのグラス、そろそろもらっちゃおっかな。"
+msgstr "Maybe I'll take that glass soon."
+
+#: scripts\opponent.gd
+msgid "かんぱーい！ ぐいっと倍いっちゃって。"
+msgstr "Cheers! Down a double!"
+
+#: scripts\opponent.gd
+msgid "底なしいくよ〜！ まだまだ！"
+msgstr "Bottomless! Not done yet!"
+
+#: scripts\opponent.gd
+msgid "このグラス、もーらい。"
+msgstr "I'll take this glass."
+
+#: scripts\opponent.gd
+msgid "……んー、やっぱ今はやめとく。"
+msgstr "…Hmm, never mind for now."
+
+#: scripts\opponent.gd
+msgid "お、乾杯？ 受けて立つよ！"
+msgstr "Oh, Cheers? Bring it on!"
+
+#: scripts\opponent.gd
+msgid "え、まだいくの！？ 飲むねえ。"
+msgstr "Wait, you're going again!? You can drink."
+
+#: scripts\opponent.gd
+msgid "あっ、あたしのグラス！"
+msgstr "Ah, my glass!"
+
+#: scripts\opponent.gd
+msgid "も、もう飲めない……すぅ……。"
+msgstr "I… can't drink any more… zzz…"
+
+#: scripts\opponent.gd
+msgid "あらら、寝ちゃった。あたしの勝ちね〜。"
+msgstr "Oh dear, you fell asleep. I win~."
+
+#: scripts\result_view.gd
+msgid "酔いつぶし"
+msgstr "Knockout"
+
+#: scripts\result_view.gd
+msgid "枚数"
+msgstr "Glass count"
+
+#: scripts\result_view.gd
+msgid "同数・素面"
+msgstr "Tie, less drunk"
+
+#: scripts\result_view.gd
+msgid "同数"
+msgstr "Tie"
+
+#: scripts\result_view.gd
+msgid "リザルト"
+msgstr "Results"
+
+#: scripts\result_view.gd
+msgid "リザルト　%s"
+msgstr "Results  %s"
+
+#: scripts\result_view.gd
+msgid "%sクリア！"
+msgstr "%s cleared!"
+
+#: scripts\result_view.gd
+msgid "%s　%d杯目で終了"
+msgstr "%s  ended at Glass %d"
+
+#: scripts\result_view.gd
+msgid "%s（酔度%d）　%d勝"
+msgstr "%s (Proof %d)  %d wins"
+
+#: scripts\result_view.gd
+msgid "勝負"
+msgstr "Match"
+
+#: scripts\result_view.gd
+msgid "盤"
+msgstr "Board"
+
+#: scripts\result_view.gd
+msgid "結果"
+msgstr "Result"
+
+#: scripts\result_view.gd
+msgid "赤 － 白"
+msgstr "Red - White"
+
+#: scripts\result_view.gd
+msgid "あなたの酔い"
+msgstr "Your drunk"
+
+#: scripts\result_view.gd
+msgid "飲ませた"
+msgstr "Dealt"
+
+#: scripts\result_view.gd
+msgid "飲んだ"
+msgstr "Taken"
+
+#: scripts\result_view.gd
+msgid "勝ち（%s）"
+msgstr "Win (%s)"
+
+#: scripts\result_view.gd
+msgid "負け（%s）"
+msgstr "Loss (%s)"
+
+#: scripts\result_view.gd
+msgid "%d － %d"
+msgstr "%d - %d"
+
+#: scripts\result_view.gd
+msgid "%d杯"
+msgstr "%d"
+
+#: scripts\result_view.gd
+msgid "合計　飲ませた %d杯　飲んだ %d杯　技 %d回　チーズ %d個"
+msgstr "Total  Dealt %d  Taken %d  Skills %d  Cheese %d"
+
+#: scripts\result_view.gd
+msgid "もらったご褒美: %s"
+msgstr "Rewards earned: %s"
+
+#: scripts\result_view.gd
+msgid "、"
+msgstr ", "
+
+#: scripts\result_view.gd
+msgid "%s「%s」"
+msgstr "%s: \"%s\""
+
+#: scripts\result_view.gd
+msgid "楽しかった〜！ また飲もうね〜"
+msgstr "That was fun~! Let's drink again~"
+
+#: scripts\result_view.gd
+msgid "惜しかったね〜。また飲もうね〜"
+msgstr "So close~. Let's drink again~"
+
+#: scripts\run.gd
+msgid "基本のルール"
+msgstr "Standard rules"
+
+#: scripts\run.gd
+msgid "相手の読みが深くなり、打ち間違いが半分になる"
+msgstr "Rose reads one move deeper and makes half as many mistakes"
+
+#: scripts\run.gd
+msgid "勝利後に残る酔いが4分の1 → 4割"
+msgstr "Drunkenness carried over after a win: 1/4 → 40%"
+
+#: scripts\run.gd
+msgid "相手の技が1つ増える"
+msgstr "Rose gains one more skill"
+
+#: scripts\run.gd
+msgid "強化が3択 → 2択"
+msgstr "Upgrade choices: 3 → 2"
+
+#: scripts\run.gd
+msgid "いちばん強いお酒: あなたの飲まされる量が2割増し"
+msgstr "The strongest booze: you drink 20% more"
+
+#: scripts\run.gd
+msgid "技を覚える: %s"
+msgstr "Learn skill: %s"
+
+#: scripts\run.gd
+msgid "%s（%d%%で解禁、酔い+%d%%）"
+msgstr "%s (unlocks at %d%%, drunk +%d%%)"
+
+#: scripts\run.gd
+msgid "技を磨く: %s"
+msgstr "Refine skill: %s"
+
+#: scripts\run.gd
+msgid "使うときの酔いが +%d%% → +%d%%"
+msgstr "Drunk cost when used: +%d%% → +%d%%"
+
+#: scripts\run.gd
+msgid "強い肝臓（%d/%d）"
+msgstr "Strong liver (%d/%d)"
+
+#: scripts\run.gd
+msgid "飲まされる量が%d%%減る（永続）"
+msgstr "Drinks forced on you reduced by %d%% (permanent)"
+
+#: scripts\run.gd
+msgid "おつまみ: チーズ"
+msgstr "Snack: Cheese"
+
+#: scripts\run.gd
+msgid "食べると、次の%d回は飲まされる量が半分（使い切り）"
+msgstr "Eat it to halve your next %d drinks (single use)"
+
+#: scripts\run.gd
+msgid "水"
+msgstr "Water"
+
+#: scripts\run.gd
+msgid "いますぐ酔いを%d%%下げる（現在 %d%%）"
+msgstr "Lower drunkenness by %d%% right now (currently %d%%)"
+
+#: scripts\run.gd
+msgid "強い肝臓"
+msgstr "Strong liver"
+
+#: scripts\save_data.gd
+msgid "保存できませんでした: %s (%d)"
+msgstr "Could not save: %s (%d)"
+
+#: scripts\sound.gd
+msgid "ボイス"
+msgstr "Voice"
+
+#: scripts\story.gd
+msgid "第一夜"
+msgstr "Night 1"
+
+#: scripts\story.gd
+msgid "第二夜"
+msgstr "Night 2"
+
+#: scripts\story.gd
+msgid "第三夜"
+msgstr "Night 3"
+
+#: scripts\story.gd
+msgid "第四夜"
+msgstr "Night 4"
+
+#: scripts\story.gd
+msgid "第五夜"
+msgstr "Night 5"
+
+#: scripts\story.gd
+msgid "第六夜"
+msgstr "Night 6"
+
+#: scripts\story.gd
+msgid "仕事帰りの居酒屋。\nカウンターで隣になった狐耳の彼女、ロゼと\nすっかり意気投合してしまった。"
+msgstr "An izakaya after work.\nI hit it off with Rose, the fox-eared woman\nwho sat next to me at the counter."
+
+#: scripts\story.gd
+msgid "「えー、もうラストオーダー？\nまだ全然飲み足りないんだけど。\nね、うちで飲みなおそうよ！」"
+msgstr "\"Aw, last call already?\nI'm nowhere near done drinking.\nHey, let's keep going at my place!\""
+
+#: scripts\story.gd
+msgid "部屋に着くなり、ロゼはごろんと寝転がって\n盤とグラスを並べはじめた。\n「ワインオセロ！ 裏返されたら、その分飲むの」"
+msgstr "The moment we got to her room, Rose flopped down\nand started setting out the board and glasses.\n\"Wine Othello! Whatever gets flipped, you drink.\""
+
+#: scripts\story.gd
+msgid "「六杯ぶん勝負しよ！\nぜんぶ勝てたら、とっておきの一本開けたげる。\n負けちゃったら、今夜はおしまいね」"
+msgstr "\"Let's play six glasses' worth!\nIf you win them all, I'll open my best bottle.\nIf you lose, that's it for tonight.\""
+
+#: scripts\story.gd
+msgid "いつもの居酒屋で、またロゼと鉢合わせた。\n「いたいた！ 今日もうち来るでしょ？」"
+msgstr "I ran into Rose at our usual izakaya again.\n\"There you are! You're coming over today too, right?\""
+
+#: scripts\story.gd
+msgid "盤を並べながら、ロゼがにんまり笑う。\n「昨日のあたしと同じだと思わないでよ？」"
+msgstr "Rose grins as she sets out the board.\n\"Don't think I'm the same as yesterday, okay?\""
+
+#: scripts\story.gd
+msgid "仕事帰り、居酒屋でロゼに手招きされた。\n「ね、このあとうちで飲みなおそ！」"
+msgstr "After work, Rose waved me over at the izakaya.\n\"Hey, let's keep drinking at my place after this!\""
+
+#: scripts\story.gd
+msgid "「うちのは重めのやつだから、\n人間はなかなか抜けないかもよ？」"
+msgstr "\"Mine's the heavy stuff,\nso humans might not sober up easily, you know?\""
+
+#: scripts\story.gd
+msgid "居酒屋のロゼは、焼き鳥を片手に\nなにやら考えこんでいる。\n「……よし決めた。続きはうちで！」"
+msgstr "Rose at the izakaya, a skewer in hand,\nis lost in thought.\n\"…Okay, decided. We continue at my place!\""
+
+#: scripts\story.gd
+msgid "「今夜は出し惜しみしないよ？\n最初っから、びっくりさせたげる」"
+msgstr "\"I'm not holding back tonight.\nI'll surprise you from the very first game.\""
+
+#: scripts\story.gd
+msgid "今夜も居酒屋で合流して、\nそのままロゼの部屋へ。"
+msgstr "We met up at the izakaya again tonight\nand headed straight to Rose's room."
+
+#: scripts\story.gd
+msgid "「ごめーん、今日あんまり用意できてなくて。\nご褒美、ちょっと寂しいかも」"
+msgstr "\"Sorry, I didn't prepare much today.\nThe reward might be a bit sad.\""
+
+#: scripts\story.gd
+msgid "居酒屋を出たところで、\nロゼがいたずらっぽく笑った。\n「今日はね、うちにいちばん強いのがあるの」"
+msgstr "Just as we left the izakaya,\nRose grinned mischievously.\n\"Tonight I've got the strongest one at home.\""
+
+#: scripts\story.gd
+msgid "栓が、ぽんと鳴る。\n「目が回る前に勝ってみせてよ？」"
+msgstr "A cork pops.\n\"Win before the room starts spinning, okay?\""
+
+#: scripts\story.gd
+msgid "一杯目　小手調べ"
+msgstr "Glass 1: Warm-up"
+
+#: scripts\story.gd
+msgid "まずは小さい盤でいこっか。肩ならしね！"
+msgstr "Let's start with a small board. Just warming up!"
+
+#: scripts\story.gd
+msgid "ロゼは小さな盤を引き寄せて、頬杖をついた。"
+msgstr "Rose pulls the small board over and rests her chin on her hand."
+
+#: scripts\story.gd
+msgid "二杯目　乾杯"
+msgstr "Glass 2: Cheers"
+
+#: scripts\story.gd
+msgid "え、強くない？ じゃあ乾杯、使っちゃうもんね。"
+msgstr "Wait, you're good? Then I'm using Cheers."
+
+#: scripts\story.gd
+msgid "ロゼがにこにこしながら、グラスを掲げる。"
+msgstr "Rose beams and raises her glass."
+
+#: scripts\story.gd
+msgid "三杯目　大きな盤"
+msgstr "Glass 3: Big Board"
+
+#: scripts\story.gd
+msgid "じゃーん、大きいの！ まだまだ飲めるでしょ？"
+msgstr "Ta-da, a big one! You can still drink more, right?"
+
+#: scripts\story.gd
+msgid "ロゼがベッドの下から、大きな盤を引っ張り出した。"
+msgstr "Rose drags a big board out from under the bed."
+
+#: scripts\story.gd
+msgid "四杯目　夜更け"
+msgstr "Glass 4: Late Night"
+
+#: scripts\story.gd
+msgid "終電？ もう無いって。ほら、次いこ次！"
+msgstr "Last train? It's gone already. Come on, next!"
+
+#: scripts\story.gd
+msgid "時計を見ると、とっくに日付が変わっていた。"
+msgstr "I look at the clock. It's long past midnight."
+
+#: scripts\story.gd
+msgid "五杯目　注ぎ替え"
+msgstr "Glass 5: Pour Over"
+
+#: scripts\story.gd
+msgid "そのグラス、おいしそう。ちょっとちょうだい？"
+msgstr "That glass looks tasty. Mind if I have some?"
+
+#: scripts\story.gd
+msgid "ロゼの手が、いたずらっぽくボトルに伸びる。"
+msgstr "Rose's hand slyly reaches for the bottle."
+
+#: scripts\story.gd
+msgid "六杯目　最後の勝負"
+msgstr "Glass 6: The Final Match"
+
+#: scripts\story.gd
+msgid "ラスト！ もう手加減なんかしてあげないから。"
+msgstr "Last one! No more going easy on you."
+
+#: scripts\story.gd
+msgid "ロゼが身を乗り出して盤を見る。珍しく本気の顔だ。"
+msgstr "Rose leans in over the board. For once, she looks serious."
+
+#: scripts\story.gd
+msgid "ロゼはお水をごくごく。\n「ぷはー。狐は抜けるの早いんだ〜」"
+msgstr "Rose gulps down some water.\n\"Phew. Foxes sober up fast~\""
+
+#: scripts\story.gd
+msgid "「はい復活！ ご褒美あげるから、\n好きなの持ってって」"
+msgstr "\"Alright, I'm back! Take whichever\nreward you like.\""
+
+#: scripts\story.gd
+msgid "窓を開けて、二人で夜風にあたった。\n「大きい盤でも負けるとか、くやし〜！」"
+msgstr "We opened the window and let the night breeze in.\n\"I can't believe I lost even on the big board!\""
+
+#: scripts\story.gd
+msgid "クラッカーのお皿が、ずいっと押し出される。\n「空きっ腹で飲むのはダメだよ」"
+msgstr "A plate of crackers gets nudged over.\n\"You shouldn't drink on an empty stomach.\""
+
+#: scripts\story.gd
+msgid "窓の外が、うっすら白んできた。\n「あと一杯じゃん！ 今夜のきみ、手強いなぁ」"
+msgstr "Outside the window, the sky is turning pale.\n\"Just one more glass! You're tough tonight.\""
+
+#: scripts\story.gd
+msgid "しばらくして、ロゼがむくりと起き上がった。"
+msgstr "After a while, Rose slowly sat up."
+
+#: scripts\story.gd
+msgid "気がつくと朝。毛布がかけてあった。\n帰りぎわ、玄関でロゼが手を振る。\n「また飲もうね〜」"
+msgstr "I woke up to morning, a blanket draped over me.\nAs I left, Rose waved from the doorway.\n\"Let's drink again~\""
+
+#: scripts\story.gd
+msgid "「はい、今夜はお開き！ 楽しかった〜」\n玄関まで見送ってくれたロゼが、手を振る。\n「また飲もうね〜」"
+msgstr "\"Alright, that's it for tonight! That was fun~\"\nRose saw me to the door and waved.\n\"Let's drink again~\""
+
+#: scripts\story.gd
+msgid "約束の一本が、ぽんと開いた。\n二人で空けて、気がつけば朝。\n「あー楽しかった！ また飲もうね〜」"
+msgstr "The promised bottle popped open.\nWe emptied it together, and before we knew it, morning came.\n\"That was so fun! Let's drink again~\""
+
+#: scripts\story.gd
+msgid "気がつけば朝日の中。二人そろって、ぐでぐで。\n「んん……参りましたぁ。もう完全に飲み友じゃん……\nまた飲もうね〜……」"
+msgstr "Before we knew it, we were in the morning sun, both a drunken mess.\n\"Mmm… you got me. We're totally drinking buddies now…\nLet's drink again~…\""
+
+#: scripts\story.gd
+msgid "お水でひと息"
+msgstr "A Breather with Water"
+
+#: scripts\story.gd
+msgid "もう一回、乾杯"
+msgstr "Cheers, Once More"
+
+#: scripts\story.gd
+msgid "夜風"
+msgstr "Night Breeze"
+
+#: scripts\story.gd
+msgid "秘密のおつまみ"
+msgstr "Secret Snacks"
+
+#: scripts\story.gd
+msgid "空が白んできた"
+msgstr "The Sky Turns Pale"
+
+#: scripts\story.gd
+msgid "とっておきの一本"
+msgstr "The Best Bottle"
+
+#: scripts\story.gd
+msgid "朝のぐでぐで添い寝"
+msgstr "Lazy Morning Cuddle"

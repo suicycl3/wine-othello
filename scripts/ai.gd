@@ -42,7 +42,7 @@ static func choose(m, color: int, toast := false, depth := DEPTH, clumsy := 0.0,
 static func plan_skill(m, color: int) -> String:
 	var options: Array[String] = []
 	for id in m.owned[color]:
-		if m.drunk[color] >= m.SKILLS[id].unlock and wants(m, color, id):
+		if m.drunk[color] >= m.SKILLS[id].unlock and m.wait_of(color, id) == 0 and wants(m, color, id):
 			options.append(id)
 	if options.is_empty() or randf() >= SKILL_CHANCE:
 		return ""

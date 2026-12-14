@@ -93,17 +93,17 @@ func _process(delta: float) -> void:
 	_animate()
 
 
-## クリックか Esc で早送り
+## クリックか Esc で飛ばす
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		_clock = maxf(_clock, DURATION - 0.2)
 	accept_event()
+	if visible and event is InputEventMouseButton and event.pressed:
+		_close()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
-		_clock = maxf(_clock, DURATION - 0.2)
 		get_viewport().set_input_as_handled()
+		_close()
 
 
 func _animate() -> void:
@@ -172,6 +172,7 @@ func _build(by_player: bool) -> void:
 	_title = _caption(titles[stage], 64, Rect2(600, 215, 660, 100))
 	_title.pivot_offset = _title.size * 0.5
 	_caption(style.note, 24, Rect2(640, 525, 600, 36))
+	_caption(tr("クリックでスキップ"), 18, Rect2(440, 600, 400, 30))
 
 
 func _picture(texture: Texture2D, rect: Rect2, stretch: int) -> void:

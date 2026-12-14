@@ -14,6 +14,8 @@ static var _glass_material: StandardMaterial3D
 static var _wine_materials := {}
 
 var color := 0
+## 見た目の赤と白を入れ替える（あなたが白ワインのとき）
+var swapped := false
 var _body := Node3D.new()
 var _wine := MeshInstance3D.new()
 
@@ -32,7 +34,11 @@ func _init() -> void:
 
 func set_color(value: int) -> void:
 	color = value
-	_wine.material_override = _wine_materials[value]
+	_wine.material_override = _material(value)
+
+
+func _material(value: int) -> StandardMaterial3D:
+	return _wine_materials[3 - value if swapped else value]
 
 
 ## 上から置かれる演出
@@ -49,7 +55,7 @@ func flip_to(value: int, delay: float) -> void:
 	t.tween_interval(delay)
 	t.tween_property(_body, "position:y", 0.7, 0.18).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_body, "rotation:z", PI * 0.45, 0.18)
-	t.tween_callback(func(): _wine.material_override = _wine_materials[value])
+	t.tween_callback(func(): _wine.material_override = _material(value))
 	t.tween_property(_body, "position:y", 0.0, 0.2).set_ease(Tween.EASE_IN)
 	t.parallel().tween_property(_body, "rotation:z", 0.0, 0.2)
 

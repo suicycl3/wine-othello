@@ -10,6 +10,9 @@ const BOARD_WIDTH := 6.4
 var camera := Camera3D.new()
 var size := 0
 var cell := 0.8
+## あなたのグラスを白ワインで出す
+var swapped := false
+var _coords := Node3D.new()
 var _tiles := Node3D.new()
 var _pieces := {}
 var _markers := Node3D.new()
@@ -20,6 +23,7 @@ func _ready() -> void:
 	add_child(camera)
 	add_child(_markers)
 	add_child(_tiles)
+	add_child(_coords)
 	_cursor.mesh = PlaneMesh.new()
 	_cursor.material_override = _flat(Color(1.0, 0.85, 0.4, 0.35))
 	_cursor.visible = false
@@ -39,6 +43,36 @@ func set_size(value: int) -> void:
 			var shade := Color(0.16, 0.30, 0.20) if (x + y) % 2 == 0 else Color(0.12, 0.24, 0.16)
 			_box(Vector3(cell - 0.025, 0.04, cell - 0.025),
 					cell_position(Vector2i(x, y)) + Vector3(0, -0.02, 0), shade, 0.9, _tiles)
+	_label_coords()
+
+
+## マスの呼び名。列は左から A、行は奥から 1。
+static func cell_name(p: Vector2i) -> String:
+	return "%s%d" % ["ABCDEFGH"[p.x], p.y + 1]
+
+
+## プレイログと照らし合わせる目印を、盤の奥と左に書く（手前は画面の外になる）
+func _label_coords() -> void:
+	for child in _coords.get_children():
+		child.queue_free()
+	var edge := BOARD_WIDTH * 0.5 + 0.17
+	for i in size:
+		var along := cell_position(Vector2i(i, i))
+		_coord("ABCDEFGH"[i], Vector3(along.x, 0.02, -edge))
+		_coord(str(i + 1), Vector3(-edge, 0.02, along.z))
+
+
+func _coord(text: String, at: Vector3) -> void:
+	var label := Label3D.new()
+	label.text = text
+	label.position = at
+	label.rotation.x = -PI * 0.5
+	label.font_size = 48
+	label.pixel_size = 0.0065
+	label.modulate = Color(1.0, 0.92, 0.7)
+	label.outline_size = 14
+	label.outline_modulate = Color(0.1, 0.03, 0.05)
+	_coords.add_child(label)
 
 
 func cell_position(p: Vector2i) -> Vector3:
@@ -124,6 +158,7 @@ func _add_piece(p: Vector2i, color: int) -> GlassPiece:
 	var piece := GlassPiece.new()
 	piece.position = cell_position(p)
 	piece.scale = Vector3.ONE * minf(cell / 0.8, 1.15)
+	piece.swapped = swapped
 	piece.set_color(color)
 	add_child(piece)
 	_pieces[p] = piece

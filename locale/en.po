@@ -100,10 +100,6 @@ msgid "技"
 msgstr "Skills"
 
 #: scripts\main.gd
-msgid "左下のボタンで選んでから打つ。1手番に1つ。\n使うと自分の酔いも増える。\n\n乾杯（30%〜・酔い+3%）\n　この手でロゼが飲む量が2倍\n底なし（50%〜・酔い+15%）\n　2回続けて打てる\n注ぎ替え（70%〜・酔い+12%）\n　角以外の相手のグラス1つを奪ってから打つ"
-msgstr "Pick a skill with the buttons at the bottom left, then place. One per turn.\nUsing one makes you drunker too.\n\nCheers (30%+ / drunk +3%)\n  Rose drinks double this turn\nBottomless (50%+ / drunk +15%)\n  Take two turns in a row\nPour Over (70%+ / drunk +12%)\n  Steal one non-corner glass, then place"
-
-#: scripts\main.gd
 msgid "六杯勝負"
 msgstr "Six-Glass Match"
 
@@ -114,10 +110,6 @@ msgstr "Play Rose six times. Win them all to clear.\nOne loss ends the run. A dr
 #: scripts\main.gd
 msgid "操作"
 msgstr "Controls"
-
-#: scripts\main.gd
-msgid "左クリック　　　グラスを置く・ボタンを押す\nマスに合わせる　飲ませる量が分かる\n右クリック／Esc　選んだ技を取り消す\n\nロゼが技を使うときは、前の手番に予告が出る。\nカットインはクリックで早送りできる。\n（タイトルの「設定」で切ることもできる）"
-msgstr "Left click   Place a glass / press buttons\nHover a cell   See how much she'd drink\nRight click / Esc   Cancel the chosen skill\n\nWhen Rose uses a skill, she warns you the turn before.\nClick to fast-forward cut-ins.\n(You can also turn them off in Settings)"
 
 #: scripts\main.gd
 msgid "お酒は楽しく、ほどほどに！\n\n・お酒は20歳になってから\n・無理に飲まない、飲ませない\n・合間にお水もわすれずに\n・飲んだら運転しない\n\nこのゲームはフィクションです。\nロゼの飲み方は、まねしないでね。"
@@ -228,14 +220,6 @@ msgid "遊び方 %d/%d　%s\n\n%s"
 msgstr "How to Play %d/%d  %s\n\n%s"
 
 #: scripts\main.gd
-msgid "技のカットイン: %s"
-msgstr "Skill cut-ins: %s"
-
-#: scripts\main.gd
-msgid "あり"
-msgstr "On"
-
-#: scripts\main.gd
 msgid "戻る"
 msgstr "Back"
 
@@ -274,10 +258,6 @@ msgstr "Match History  %d / %d\n%s"
 #: scripts\main.gd
 msgid "対戦履歴へ戻る"
 msgstr "Back to History"
-
-#: scripts\main.gd
-msgid "%s　単発 %d×%d\n%s\n赤 %d － 白 %d\nあなたの酔い %d%%　%sの酔い %d%%\n飲ませた %d杯　飲んだ %d杯　技 %d回"
-msgstr "%s  Quick %d×%d\n%s\nRed %d - White %d\nYour drunk %d%%  %s's drunk %d%%\nDrinks dealt %d  taken %d  Skills used %d"
 
 #: scripts\main.gd
 msgid "日時なし"
@@ -434,10 +414,6 @@ msgstr "%s drank %d glass(es)"
 #: scripts\main.gd
 msgid "注ぎ替え！ %sが 1 杯飲んだ"
 msgstr "Pour Over! %s drank 1 glass"
-
-#: scripts\main.gd
-msgid "赤 %d － 白 %d"
-msgstr "Red %d - White %d"
 
 #: scripts\main.gd
 msgid "%sが酔いつぶれた！\nあなたの勝ち"
@@ -792,10 +768,6 @@ msgid "結果"
 msgstr "Result"
 
 #: scripts\result_view.gd
-msgid "赤 － 白"
-msgstr "Red - White"
-
-#: scripts\result_view.gd
 msgid "あなたの酔い"
 msgstr "Your drunk"
 
@@ -1142,3 +1114,119 @@ msgstr "The Best Bottle"
 #: scripts\story.gd
 msgid "朝のぐでぐで添い寝"
 msgstr "Lazy Morning Cuddle"
+
+#: scripts\main.gd
+msgid "左下のボタンで選んでから打つ。1手番に1つ。\n使うと酔いが増え、数ターン使えない（CT）。\n\n乾杯（30%〜・酔い+3%・CT3）\n　この手でロゼが飲む量が2倍\n底なし（50%〜・酔い+15%・CT4）\n　2回続けて打てる\n注ぎ替え（70%〜・酔い+12%・CT4）\n　角以外の相手のグラス1つを奪ってから打つ"
+msgstr "Pick a skill with the buttons at the bottom left, then place. One per turn.\nIt makes you drunker, then needs a cooldown (CT).\n\nCheers (30%+ / drunk +3% / CT3)\n  Rose drinks double this turn\nBottomless (50%+ / drunk +15% / CT4)\n  Take two turns in a row\nPour Over (70%+ / drunk +12% / CT4)\n  Steal one non-corner glass, then place"
+
+#: scripts\main.gd
+msgid "左クリック　　　グラスを置く・ボタンを押す\nマスに合わせる　飲ませる量が分かる\n右クリック／Esc　選んだ技を取り消す\n\nロゼが技を使うときは、前の手番に予告が出る。\nカットインはクリックで飛ばせる。\n（タイトルの「設定」で短縮やなしも選べる）"
+msgstr "Left click   Place a glass / press buttons\nHover a cell   See how much she'd drink\nRight click / Esc   Cancel the chosen skill\n\nWhen Rose uses a skill, she warns you the turn before.\nClick to skip cut-ins.\n(Settings can also shorten or turn them off)"
+
+#: scripts\main.gd
+msgid "%s　単発 %d×%d\n%s\nあなた %d － %s %d\nあなたの酔い %d%%　%sの酔い %d%%\n飲ませた %d杯　飲んだ %d杯　技 %d回"
+msgstr "%s  Quick %d×%d\n%s\nYou %d - %s %d\nYour drunk %d%%  %s's drunk %d%%\nDrinks dealt %d  taken %d  Skills used %d"
+
+#: scripts\main.gd
+msgid "あなた %d － %s %d"
+msgstr "You %d - %s %d"
+
+#: scripts\main.gd
+msgid "あなたのワイン（次の対局から）"
+msgstr "Your wine (from the next game)"
+
+#: scripts\main.gd
+msgid "赤"
+msgstr "Red"
+
+#: scripts\main.gd
+msgid "白"
+msgstr "White"
+
+#: scripts\main.gd
+msgid "ランダム"
+msgstr "Random"
+
+#: scripts\main.gd
+msgid "交互"
+msgstr "Alternate"
+
+#: scripts\main.gd
+msgid "技のカットイン（クリックで飛ばせる）"
+msgstr "Skill cut-ins (click to skip)"
+
+#: scripts\main.gd
+msgid "通常"
+msgstr "Full"
+
+#: scripts\main.gd
+msgid "短縮"
+msgstr "Short"
+
+#: scripts\cutin.gd
+msgid "クリックでスキップ"
+msgstr "Click to skip"
+
+#: scripts\main.gd
+msgid "あなた（白ワイン）"
+msgstr "You (white wine)"
+
+#: scripts\main.gd
+msgid "ロゼ（赤ワイン）"
+msgstr "Rose (red wine)"
+
+#: scripts\main.gd
+msgid "あなたの番（白ワイン）"
+msgstr "Your turn (white wine)"
+
+#: scripts\main.gd
+msgid "%sの番（赤ワイン）"
+msgstr "%s's turn (red wine)"
+
+#: scripts\main.gd
+msgid "CT あと%dターン"
+msgstr "Cooldown: %d turns"
+
+#: scripts\main.gd
+msgid "プレイログ"
+msgstr "Play log"
+
+#: scripts\main.gd
+msgid "プレイログを見る"
+msgstr "Show play log"
+
+#: scripts\main.gd
+msgid "プレイログを閉じる"
+msgstr "Hide play log"
+
+#: scripts\main.gd
+msgid "まだ何もありません"
+msgstr "Nothing yet"
+
+#: scripts\main.gd
+msgid "%s %sを発動（自分の酔い +%d%%）"
+msgstr "%s used %s (own drunk +%d%%)"
+
+#: scripts\main.gd
+msgid "%d枚返し"
+msgstr "flipped %d"
+
+#: scripts\main.gd
+msgid "（%d杯）"
+msgstr " (%d drinks)"
+
+#: scripts\main.gd
+msgid "%s %s　%s　%sの酔い +%d%%"
+msgstr "%s %s  %s  %s drunk +%d%%"
+
+#: scripts\main.gd
+msgid "%s %sを注ぎ替え　%sの酔い +%d%%"
+msgstr "%s poured over %s  %s drunk +%d%%"
+
+#: scripts\main.gd
+msgid "%sはチーズを食べた"
+msgstr "%s ate cheese"
+
+#: scripts\result_view.gd
+msgid "グラス数"
+msgstr "Glasses"

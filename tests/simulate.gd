@@ -49,6 +49,7 @@ static func play(size: int, per: float, first: int, used: Dictionary):
 				if m.is_over() or m.board.legal_moves(color).is_empty():
 					break
 				m.move(AI.choose(m, color, id == "toast", 2), color, id == "toast")
+			m.end_turn(color)
 			plan[color] = AI.plan_skill(m, color)
 		color = 3 - color
 	return m

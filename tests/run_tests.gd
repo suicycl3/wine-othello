@@ -76,6 +76,7 @@ func _run() -> void:
 
 	_test_run()
 	_test_levels()
+	_test_cooldown()
 
 	var main = load("res://scenes/main.tscn").instantiate()
 	DirAccess.remove_absolute(TEST_SAVE)
@@ -120,6 +121,8 @@ func _run() -> void:
 	await _test_rules(main)
 	await _test_save(main)
 	await _test_cutin(main)
+	await _test_wine(main)
+	await _test_log(main)
 	_test_sound(main)
 	_test_language(main)
 	await _test_pictures(main)
@@ -128,6 +131,68 @@ func _run() -> void:
 	await process_frame
 	print("failures: %d" % _failures)
 	quit(1 if _failures else 0)
+
+
+## 技は使ったあと CT のぶん、自分の手番では使えない
+func _test_cooldown() -> void:
+	var m = Match.new(6)
+	m.drunk[1] = 40.0
+	m.pay(1, "toast")
+	m.end_turn(1)
+	var waited := 0
+	while not m.can_use(1, "toast") and waited < 10:
+		m.end_turn(2)
+		m.end_turn(1)
+		waited += 1
+	_check(waited == Match.SKILLS.toast.ct and m.wait_of(2, "toast") == 0, "乾杯は使ったあと%dターン使えない" % Match.SKILLS.toast.ct)
+	m.pay(1, "toast")
+	var copy = Match.from_dict(m.to_dict())
+	_check(copy.wait_of(1, "toast") == m.wait_of(1, "toast") and copy.history.size() == m.history.size(),
+			"CT とプレイログは中断しても残る")
+	_check(AI.plan_skill(copy, 1) == "", "CT 中の技は予告しない")
+
+
+## あなたのワインの色。見た目だけを入れ替える。
+func _test_wine(main) -> void:
+	var expected := {"red": [false, false], "white": [true, true], "alternate": [false, true]}
+	for wine in expected:
+		main.set_wine(wine)
+		main.save.last_white = true
+		var got := []
+		for i in 2:
+			main.new_game(6)
+			got.append(main.player_white)
+			await _wait_player(main)
+		_check(got == expected[wine], "ワインの色: %s" % wine)
+	main.set_wine("white")
+	main.new_game(6)
+	await _wait_player(main)
+	_check(main._titles[1].text == "あなた（白ワイン）" and main._view.swapped
+			and main._view._pieces.values().all(func(piece): return piece.swapped), "白を選ぶとグラスとパネルが白になる")
+	_check(SaveData.new(TEST_SAVE).wine == "white", "ワインの色が保存される")
+	main.set_wine("red")
+
+
+func _test_log(main) -> void:
+	main.new_game(6)
+	await _wait_player(main)
+	main.game.drunk[1] = 40.0
+	main.set_cutin("off")
+	main.select_skill("toast")
+	var p: Vector2i = main.game.board.legal_moves(1)[0]
+	main.try_player_move(p)
+	await _wait_player(main)
+	main.toggle_log()
+	# ロゼが先手の対局もあるので、自分の手だけを見る
+	var kinds: Array = main.game.history.filter(func(e): return e.color == 1).map(func(e): return e.kind)
+	_check(kinds == ["skill", "move"] and main._log_panel.visible
+			and "乾杯を発動" in main._log_text.text and main._view.cell_name(p) in main._log_text.text,
+			"プレイログに技と打った場所が出る")
+	_check(main.game.history[-1].color == 2 and main.game.wait_of(1, "toast") > 0, "ロゼの手も残り、CT が始まる")
+	main.toggle_log()
+	_check(not main._log_panel.visible, "プレイログは閉じられる")
+	main.set_cutin("full")
+	main.open_title()
 
 
 func _test_run() -> void:
@@ -531,7 +596,7 @@ func _test_cutin(main) -> void:
 	const Cutin := preload("res://scripts/cutin.gd")
 	_check(Cutin.stage_of(0.0) == 0 and Cutin.stage_of(35.0) == 1 and Cutin.stage_of(65.0) == 2,
 			"カットインはロゼの酔いで3段階")
-	main.save.cutin = true
+	main.save.cutin = "full"
 	main.pace = 1.0
 	for id in ["toast", "bottomless", "pour"]:
 		main.new_game(6)
@@ -555,8 +620,25 @@ func _test_cutin(main) -> void:
 	main.try_player_move(main.game.board.legal_moves(1)[0])
 	main.open_title()
 	_check(not main._cutin.visible, "タイトルへ戻るとカットインも消える")
-	main.toggle_cutin()
-	_check(not SaveData.new(TEST_SAVE).cutin, "カットインの設定が保存される")
+	# クリックで飛ばすと、すぐ先へ進む
+	main.new_game(6)
+	await _wait_player(main)
+	main.game.drunk[1] = 40.0
+	main.select_skill("toast")
+	main.try_player_move(main.game.board.legal_moves(1)[0])
+	var click := InputEventMouseButton.new()
+	click.pressed = true
+	click.button_index = MOUSE_BUTTON_LEFT
+	main._cutin._gui_input(click)
+	_check(not main._cutin.visible, "クリックでカットインを飛ばせる")
+	main.open_title()
+	main.set_cutin("off")
+	_check(SaveData.new(TEST_SAVE).cutin == "off", "カットインの設定が保存される")
+	var old := ConfigFile.new()
+	old.set_value("settings", "cutin", false)
+	old.save("user://old_cutin.cfg")
+	_check(SaveData.new("user://old_cutin.cfg").cutin == "off", "以前の「なし」の保存を引き継ぐ")
+	DirAccess.remove_absolute("user://old_cutin.cfg")
 	main.new_game(6)
 	await _wait_player(main)
 	main.game.drunk[1] = 40.0

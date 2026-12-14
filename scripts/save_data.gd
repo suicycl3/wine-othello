@@ -5,6 +5,9 @@ const Run := preload("res://scripts/run.gd")
 const Match := preload("res://scripts/match.gd")
 const Story := preload("res://scripts/story.gd")
 
+const CUTINS := ["full", "short", "off"]
+const WINES := ["red", "white", "random", "alternate"]
+
 var path: String
 ## 選べる酔度の上限
 var unlocked := 0
@@ -20,8 +23,12 @@ var last: Dictionary:
 	get:
 		var index := last_run_index()
 		return records[index] if index >= 0 else {}
-## 設定: 技のカットインを出すか
-var cutin := true
+## 設定: 技のカットインの出し方（CUTINS のどれか）
+var cutin := "full"
+## 設定: あなたのワインの色（WINES のどれか）
+var wine := "red"
+## 色を交互にするとき、前の対局が白だったか。最初は赤から始める
+var last_white := true
 ## 設定: 言語のコード（Locales.LIST）。空なら実行環境の言語から決める
 var language := ""
 ## 設定: 音量（0〜1）とミュート。キーは BGM・SE・ボイス
@@ -42,7 +49,15 @@ func _init(file := "user://save.cfg") -> void:
 	var old: Dictionary = config.get_value("result", "data", {})
 	if records.is_empty() and not old.is_empty():
 		records = [old]
-	cutin = config.get_value("settings", "cutin", true)
+	# 前の保存は「あり/なし」の真偽値
+	var saved_cutin = config.get_value("settings", "cutin", "full")
+	if saved_cutin is bool:
+		saved_cutin = "full" if saved_cutin else "off"
+	cutin = saved_cutin if saved_cutin in CUTINS else "full"
+	wine = config.get_value("settings", "wine", "red")
+	if not wine in WINES:
+		wine = "red"
+	last_white = config.get_value("settings", "last_white", true)
 	language = config.get_value("settings", "language", "")
 	for kind in volume:
 		volume[kind] = clampf(config.get_value("audio", "volume_" + kind, 1.0), 0.0, 1.0)
@@ -56,6 +71,8 @@ func write() -> void:
 	config.set_value("run", "data", run)
 	config.set_value("history", "records", records)
 	config.set_value("settings", "cutin", cutin)
+	config.set_value("settings", "wine", wine)
+	config.set_value("settings", "last_white", last_white)
 	config.set_value("settings", "language", language)
 	for kind in volume:
 		config.set_value("audio", "volume_" + kind, volume[kind])

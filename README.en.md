@@ -2,7 +2,7 @@
 
 [日本語](README.md)
 
-Othello (Reversi) played with wine glasses (you = red, opponent = white). Rose, a fox spirit you hit it off with at an izakaya, invites you back to her room to keep drinking and play.
+Othello (Reversi) played with wine glasses (you = red and the opponent = white by default; changeable in Settings). Rose, a fox spirit you hit it off with at an izakaya, invites you back to her room to keep drinking and play.
 
 ## Run
 
@@ -28,13 +28,13 @@ Choose "Six-Glass Match" or "Quick Match" on the title screen. The opponent is a
 
 ### Skills
 
-Pick one before placing a piece, at most one per turn. You cannot pick a skill that would take you to 100%. The opponent announces a skill a turn ahead and cancels it if it is no longer worthwhile.
+Pick one before placing a piece, at most one per turn. You cannot pick a skill that would take you to 100%. After using a skill, you cannot use it again until you have finished as many turns as its CT (cooldown); Rose follows the same rule. The opponent announces a skill a turn ahead and cancels it if it is no longer worthwhile.
 
-| Skill | Unlocks at | Your proof | Effect |
-|---|---|---|---|
-| Cheers | 30% | +3% | The opponent drinks double for this move |
-| Bottomless | 50% | +15% | Move twice in a row (if no second move is possible, it ends after one) |
-| Pour Over | 70% | +12% | Before your move, turn one non-corner opposing glass to your color (the opponent drinks 1) |
+| Skill | Unlocks at | Your proof | CT | Effect |
+|---|---|---| --- |---|
+| Cheers | 30% | +3% | 3 | The opponent drinks double for this move |
+| Bottomless | 50% | +15% | 4 | Move twice in a row (if no second move is possible, it ends after one) |
+| Pour Over | 70% | +12% | 4 | Before your move, turn one non-corner opposing glass to your color (the opponent drinks 1) |
 
 ### Six-Glass Match
 
@@ -61,7 +61,9 @@ Proof 0 is the normal game. Higher levels are optional extras unlocked by cleari
 ### Screen and controls
 
 - Hover over a square to see how many glasses it would make the opponent drink. Right-click or Esc cancels a skill choice.
-- Skills trigger a cut-in (click or Esc to skip). It can be turned off in Settings.
+- Skills trigger a cut-in (click or Esc to skip). Settings offers full, short or off.
+- "Show play log" during a game lists each move's square (columns A-, rows 1-), flips, skills and drunkenness gained.
+- Settings lets your wine be red, white, random or alternating (from the next game; the change is cosmetic).
 - Language (日本語 / English) can be switched in Settings, along with BGM / SE / voice volume and mute.
 - Each win unlocks a reward picture, viewable later under "Memories".
 

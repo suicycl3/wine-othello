@@ -47,7 +47,7 @@ func open(run, cleared: bool, buttons: Array, date := "") -> void:
 	grid.add_theme_constant_override("v_separation", 4)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(grid)
-	for heading in ["勝負", "盤", "結果", "赤 － 白", "あなたの酔い", "飲ませた", "飲んだ"]:
+	for heading in ["勝負", "盤", "結果", "グラス数", "あなたの酔い", "飲ませた", "飲んだ"]:
 		_text(grid, heading, 14, Color(1, 1, 1, 0.6))
 	var given := 0
 	var taken := 0

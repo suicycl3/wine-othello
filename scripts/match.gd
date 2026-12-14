@@ -17,9 +17,9 @@ const DRUNK_AT := 65.0
 const HINT_LOST_AT := 80.0
 
 const SKILLS := {
-	"toast": {"name": "乾杯", "unlock": 30.0, "cost": 3.0, "text": "この手で相手が飲む量が2倍"},
-	"bottomless": {"name": "底なし", "unlock": 50.0, "cost": 15.0, "text": "2回続けて打つ"},
-	"pour": {"name": "注ぎ替え", "unlock": 70.0, "cost": 12.0, "text": "角以外の相手のグラス1つを自分の色に"},
+	"toast": {"name": "乾杯", "unlock": 30.0, "cost": 3.0, "ct": 3, "text": "この手で相手が飲む量が2倍"},
+	"bottomless": {"name": "底なし", "unlock": 50.0, "cost": 15.0, "ct": 4, "text": "2回続けて打つ"},
+	"pour": {"name": "注ぎ替え", "unlock": 70.0, "cost": 12.0, "ct": 4, "text": "角以外の相手のグラス1つを自分の色に"},
 }
 
 var board
@@ -38,6 +38,12 @@ var drank := {RED: 0, WHITE: 0}
 var skill_count := {RED: 0, WHITE: 0}
 ## プレイヤーのヒントが消える酔い
 var hint_lost_at := HINT_LOST_AT
+## 技を使ったあと、あと何回自分の手番を終えれば使えるか（CT）
+var cooldown := {RED: {}, WHITE: {}}
+## 終わった手番の数
+var turns := 0
+## プレイログ（古い順）。kind は "skill" / "move" / "pour" / "pass" / "cheese"。
+var history: Array = []
 
 
 func _init(size := 8, per := 0.0) -> void:
@@ -45,10 +51,12 @@ func _init(size := 8, per := 0.0) -> void:
 	per_glass = per if per > 0.0 else PER_GLASS[size]
 
 
-## 技が解禁されていて、代償を払っても酔いつぶれず、使い道があるか
+## 技が解禁されていて、CT が明けていて、代償を払っても酔いつぶれず、使い道があるか
 func can_use(color: int, id: String) -> bool:
 	var skill: Dictionary = SKILLS[id]
 	if not id in owned[color] or drunk[color] < skill.unlock or drunk[color] + cost(color, id) >= DRUNK_MAX:
+		return false
+	if wait_of(color, id) > 0:
 		return false
 	if id == "pour":
 		return not pour_targets(color).is_empty()
@@ -62,6 +70,28 @@ func cost(color: int, id: String) -> float:
 func pay(color: int, id: String) -> void:
 	drunk[color] += cost(color, id)
 	skill_count[color] += 1
+	# この手番の終わりに1減るので、1つ多く入れる
+	cooldown[color][id] = SKILLS[id].ct + 1
+	note("skill", color, {"id": id, "cost": cost(color, id)})
+
+
+## 技が使えるようになるまでの、自分の手番の数
+func wait_of(color: int, id: String) -> int:
+	return cooldown[color].get(id, 0)
+
+
+## color の手番が終わった（パスも含む）
+func end_turn(color: int) -> void:
+	for id in cooldown[color]:
+		cooldown[color][id] = maxi(cooldown[color][id] - 1, 0)
+	turns += 1
+
+
+## プレイログに1件足す
+func note(kind: String, color: int, data := {}) -> void:
+	var entry := {"kind": kind, "color": color, "turn": turns + 1}
+	entry.merge(data)
+	history.append(entry)
 
 
 ## color が glasses 杯飲まされたときに増える酔い
@@ -76,7 +106,9 @@ func move(p: Vector2i, color: int, toast := false) -> Array[Vector2i]:
 		return flipped
 	if toast:
 		pay(color, "toast")
-	_drink(Othello.opponent_of(color), flipped.size() * (2 if toast else 1))
+	var glasses := flipped.size() * (2 if toast else 1)
+	var gain := _drink(Othello.opponent_of(color), glasses)
+	note("move", color, {"pos": p, "flipped": flipped.size(), "glasses": glasses, "gain": gain})
 	return flipped
 
 
@@ -101,7 +133,7 @@ func pour(p: Vector2i, color: int) -> bool:
 		return false
 	pay(color, "pour")
 	board.set_cell(p, color)
-	_drink(Othello.opponent_of(color), 1)
+	note("pour", color, {"pos": p, "gain": _drink(Othello.opponent_of(color), 1)})
 	return true
 
 
@@ -135,7 +167,8 @@ func to_dict() -> Dictionary:
 	return {"size": board.size, "cells": board.cells.duplicate(), "drunk": drunk.duplicate(),
 			"owned": owned.duplicate(true), "costs": costs.duplicate(true), "resist": resist.duplicate(),
 			"guard": guard.duplicate(), "hint_lost_at": hint_lost_at,
-			"drank": drank.duplicate(), "skill_count": skill_count.duplicate()}
+			"drank": drank.duplicate(), "skill_count": skill_count.duplicate(),
+			"cooldown": cooldown.duplicate(true), "turns": turns, "history": history.duplicate(true)}
 
 
 static func from_dict(data: Dictionary):
@@ -149,11 +182,17 @@ static func from_dict(data: Dictionary):
 	m.hint_lost_at = data.hint_lost_at
 	m.drank = data.get("drank", m.drank).duplicate()
 	m.skill_count = data.get("skill_count", m.skill_count).duplicate()
+	m.cooldown = data.get("cooldown", m.cooldown).duplicate(true)
+	m.turns = data.get("turns", 0)
+	m.history = data.get("history", []).duplicate(true)
 	return m
 
 
-func _drink(color: int, glasses: int) -> void:
+## 増えた酔いを返す
+func _drink(color: int, glasses: int) -> float:
+	var before: float = drunk[color]
 	drank[color] += glasses
 	drunk[color] = minf(drunk[color] + intake(color, glasses), DRUNK_MAX)
 	if guard[color] > 0:
 		guard[color] -= 1
+	return drunk[color] - before

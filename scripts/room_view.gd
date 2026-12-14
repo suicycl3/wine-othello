@@ -32,6 +32,8 @@ const PROPS := [
 	["crackers", 1112.0, 535.0, 180.0, Color(0.95, 0.91, 0.9)],
 ]
 const BOTTLE_AT := Vector2(344.0, 642.0)
+var _red_bottle: Node3D
+var _white_bottle: Node3D
 const WHITE_BOTTLE_AT := Vector2(916.0, 588.0)
 ## 勝負が1つ終わるごとに増える小物。1要素が1勝負ぶんで、[種類, 画面上の接地点, 寝かせる向き(度、立てるなら null)]
 ## 左下の自分のパネル（上端は y=370 あたり）と右下の状態パネルに隠れない場所に置く。
@@ -225,8 +227,17 @@ func _build_props() -> void:
 		sprite.modulate = prop[4]
 		var width := _world_length(prop[3], foot)
 		_floor_shadow(self, foot + Vector3(0.08, 0.014, -width * 0.1), Vector2(width * 1.35, width * 0.75), 0.85)
-	_build_bottle(self, "red", BOTTLE_AT)
-	_build_bottle(self, "white", WHITE_BOTTLE_AT)
+	_red_bottle = _build_bottle(self, "red", BOTTLE_AT)
+	_white_bottle = _build_bottle(self, "white", WHITE_BOTTLE_AT)
+
+
+## あなたが白ワインのとき、盤のグラスと手前の瓶の色を入れ替える。盤を並べる前に呼ぶ。
+func set_wine_swapped(value: bool) -> void:
+	swapped = value
+	var red_at := _floor_point(BOTTLE_AT, FLOOR_Y)
+	var white_at := _floor_point(WHITE_BOTTLE_AT, FLOOR_Y)
+	_red_bottle.position = white_at if value else red_at
+	_white_bottle.position = red_at if value else white_at
 
 
 ## 空いたボトルと水を、count 勝負ぶん並べる
@@ -243,7 +254,7 @@ func set_clutter(count: int) -> void:
 
 
 ## ボトルは3Dで作る。lying を指定すると、その向きに寝かせる。
-func _build_bottle(parent: Node3D, kind: String, screen: Vector2, lying = null) -> void:
+func _build_bottle(parent: Node3D, kind: String, screen: Vector2, lying = null) -> Node3D:
 	var foot := _floor_point(screen, FLOOR_Y)
 	var bottle := Node3D.new()
 	parent.add_child(bottle)
@@ -271,6 +282,7 @@ func _build_bottle(parent: Node3D, kind: String, screen: Vector2, lying = null) 
 		bottle.basis = turn * Basis(Vector3.BACK, -PI * 0.5)
 		bottle.position = foot + turn * Vector3(-0.8, radius, 0.0)
 		_floor_shadow(parent, foot + Vector3(0, 0.014, 0.0), Vector2(2.4, 1.0), 0.65)
+	return bottle
 
 
 func _build_character() -> void:

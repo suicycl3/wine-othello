@@ -7,6 +7,7 @@ const AI := preload("res://scripts/ai.gd")
 const RoomView := preload("res://scripts/room_view.gd")
 const Opponent := preload("res://scripts/opponent.gd")
 const Run := preload("res://scripts/run.gd")
+const BoardView := preload("res://scripts/board_view.gd")
 const SaveData := preload("res://scripts/save_data.gd")
 const Story := preload("res://scripts/story.gd")
 const ResultView := preload("res://scripts/result_view.gd")
@@ -18,6 +19,8 @@ const Locales := preload("res://scripts/locales.gd")
 
 const PLAYER := Othello.RED
 const CPU := Othello.WHITE
+## 短縮のカットインの速さ（通常に対する時間の倍率）
+const CUTIN_SHORT := 0.45
 ## 対戦履歴の1ページの件数
 const HISTORY_PAGE := 6
 ## 居酒屋の絵の、透けた縁の後ろに敷く色
@@ -55,13 +58,13 @@ const RULES: Array[Dictionary] = [
 ロゼも酔うほど打ち間違える。
 あなたの酔いは左下、ロゼの酔いは左上に出る。"""},
 	{"title": "技", "text": """左下のボタンで選んでから打つ。1手番に1つ。
-使うと自分の酔いも増える。
+使うと酔いが増え、数ターン使えない（CT）。
 
-乾杯（30%〜・酔い+3%）
+乾杯（30%〜・酔い+3%・CT3）
 　この手でロゼが飲む量が2倍
-底なし（50%〜・酔い+15%）
+底なし（50%〜・酔い+15%・CT4）
 　2回続けて打てる
-注ぎ替え（70%〜・酔い+12%）
+注ぎ替え（70%〜・酔い+12%・CT4）
 　角以外の相手のグラス1つを奪ってから打つ"""},
 	{"title": "六杯勝負", "text": """ロゼと6回対戦して、全部勝てばクリア。
 1回でも負けたら終了。引き分けは再戦。
@@ -78,8 +81,8 @@ const RULES: Array[Dictionary] = [
 右クリック／Esc　選んだ技を取り消す
 
 ロゼが技を使うときは、前の手番に予告が出る。
-カットインはクリックで早送りできる。
-（タイトルの「設定」で切ることもできる）"""},
+カットインはクリックで飛ばせる。
+（タイトルの「設定」で短縮やなしも選べる）"""},
 ]
 const RULES_LINES := 10
 
@@ -115,6 +118,13 @@ var save_path := "user://save.cfg"
 var save: SaveData
 ## 技のあとで同じ手番を続けているか
 var _same_turn := false
+## いまの対局で、あなたのグラスが白ワインか
+var player_white := false
+var _titles := {}
+var _log_panel: PanelContainer
+var _log_text: RichTextLabel
+var _log_button: Button
+var _log_open := false
 
 var _view := RoomView.new()
 var _sound := Sound.new()
@@ -314,12 +324,68 @@ func show_rules(page := 0) -> void:
 
 
 func show_settings() -> void:
-	_show_dialog("設定", [[tr("技のカットイン: %s") % (tr("あり") if save.cutin else tr("なし")), toggle_cutin],
-			["戻る", open_title]], 24, true)
-	for section in [_volume_section(), _language_section()]:
-		_dialog_box.add_child(section)
-		_dialog_box.move_child(section, 0)
+	_show_dialog("設定", [["戻る", open_title]], 24)
+	var sections := [_language_section(), _volume_section(),
+			_choice_section("あなたのワイン（次の対局から）",
+					[["red", "赤"], ["white", "白"], ["random", "ランダム"], ["alternate", "交互"]], save.wine, set_wine),
+			_choice_section("技のカットイン（クリックで飛ばせる）",
+					[["full", "通常"], ["short", "短縮"], ["off", "なし"]], save.cutin, set_cutin)]
+	for i in sections.size():
+		_dialog_box.add_child(sections[i])
+		_dialog_box.move_child(sections[i], i)
 	_dialog.reset_size()
+
+
+## 見出しと、どれか1つを選ぶボタンの列。choices は [[値, 文言], ...]
+func _choice_section(heading: String, choices: Array, current: String, choose: Callable) -> VBoxContainer:
+	var section := VBoxContainer.new()
+	section.add_theme_constant_override("separation", 6)
+	_label(section, heading).add_theme_font_size_override("font_size", 18)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	section.add_child(row)
+	for choice in choices:
+		var button := _button(row, choice[1])
+		button.toggle_mode = true
+		button.button_pressed = choice[0] == current
+		button.custom_minimum_size = Vector2(0, 38)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(choose.bind(choice[0]), CONNECT_DEFERRED)
+	return section
+
+
+func set_wine(value: String) -> void:
+	save.wine = value
+	save.write()
+	show_settings()
+
+
+func set_cutin(value: String) -> void:
+	save.cutin = value
+	save.write()
+	show_settings()
+
+
+## この対局であなたが白ワインになるかを決める
+func _pick_white() -> bool:
+	match save.wine:
+		"white":
+			return true
+		"random":
+			return randf() < 0.5
+		"alternate":
+			save.last_white = not save.last_white
+			save.write()
+			return save.last_white
+	return false
+
+
+## グラスと瓶とパネルの色を合わせる
+func _apply_wine(white: bool) -> void:
+	player_white = white
+	_view.set_wine_swapped(white)
+	_titles[PLAYER].text = "あなた（白ワイン）" if white else "あなた（赤ワイン）"
+	_titles[CPU].text = "ロゼ（赤ワイン）" if white else "ロゼ（白ワイン）"
 
 
 ## 音量の項目。BGM・SE・ボイスごとに、スライダー（0〜100%）とミュートボタン。
@@ -413,12 +479,6 @@ func show_credits() -> void:
 	_show_dialog(Credits.text(), [["タイトルへ", open_title]], 20, true)
 
 
-func toggle_cutin() -> void:
-	save.cutin = not save.cutin
-	save.write()
-	show_settings()
-
-
 ## ランは手番ごとに保存してあるので、そのまま閉じてよい
 func quit_game() -> void:
 	get_tree().quit()
@@ -427,8 +487,8 @@ func quit_game() -> void:
 ## 技のカットイン。設定で切っていれば出さない（技の効果音は鳴らす）。
 func _show_cutin(id: String, color: int) -> void:
 	_sound.play(id)
-	if save.cutin:
-		await _cutin.play(id, color == PLAYER, game.drunk[CPU], pace)
+	if save.cutin != "off":
+		await _cutin.play(id, color == PLAYER, game.drunk[CPU], pace * (CUTIN_SHORT if save.cutin == "short" else 1.0))
 
 
 ## いま終わったランのリザルト。ここからはそのまま次の勝負を始められる。
@@ -488,9 +548,9 @@ func show_record(index: int, page: int) -> void:
 	_prepare(Match.new(6))
 	_show_hud(false)
 	var h: Dictionary = entry.single
-	_show_dialog(tr("%s　単発 %d×%d\n%s\n赤 %d － 白 %d\nあなたの酔い %d%%　%sの酔い %d%%\n飲ませた %d杯　飲んだ %d杯　技 %d回") % [
+	_show_dialog(tr("%s　単発 %d×%d\n%s\nあなた %d － %s %d\nあなたの酔い %d%%　%sの酔い %d%%\n飲ませた %d杯　飲んだ %d杯　技 %d回") % [
 			entry.get("date", ""), h["size"], h["size"], _outcome_text(h.winner, h.reason),
-			h["count"][0], h["count"][1], h.drunk[0], tr(Opponent.NAME), h.drunk[1],
+			h["count"][0], tr(Opponent.NAME), h["count"][1], h.drunk[0], tr(Opponent.NAME), h.drunk[1],
 			h.drank[1], h.drank[0], h.skills], back, 20)
 
 
@@ -540,7 +600,7 @@ func continue_run() -> void:
 			_prepare(run.create_match())
 			open_rewards()
 		"turn":
-			_prepare(Match.from_dict(data.match))
+			_prepare(Match.from_dict(data.match), data.get("white", false))
 			skill_used = data.used
 			cpu_plan = data.plan
 			_first = run.first_player()
@@ -587,7 +647,7 @@ func _save_turn(color: int, same_turn: bool) -> void:
 	if run == null:
 		return
 	save.run = {"phase": "turn", "run": run.to_dict(), "match": game.to_dict(), "turn": color,
-			"same": same_turn, "used": skill_used, "plan": cpu_plan}
+			"same": same_turn, "used": skill_used, "plan": cpu_plan, "white": player_white}
 	save.write()
 
 
@@ -596,7 +656,7 @@ func new_game(size := board_size) -> void:
 	run = null
 	var first := next_first
 	next_first = Othello.opponent_of(first)
-	_prepare(Match.new(size))
+	_prepare(Match.new(size), _pick_white())
 	_begin_match(first, tr("単発　%d×%d") % [size, size])
 
 
@@ -646,11 +706,11 @@ func _save_start() -> void:
 
 
 func start_run_match() -> void:
-	_prepare(run.create_match())
+	_prepare(run.create_match(), _pick_white())
 	_begin_match(run.first_player(), _run_title())
 
 
-func _prepare(next: Match) -> void:
+func _prepare(next: Match, white := false) -> void:
 	_generation += 1
 	_cutin.cancel()
 	game = next
@@ -661,6 +721,7 @@ func _prepare(next: Match) -> void:
 	cpu_plan = ""
 	_shown_amount = game.drunk[PLAYER] / Match.DRUNK_MAX
 	_reaction = ""
+	_apply_wine(white)
 	_view.sync_board(game.board)
 	_view.set_clutter(maxi(run.index, run.history.size()) if run != null else 0)
 	_view.set_markers([])
@@ -683,6 +744,7 @@ func _prepare(next: Match) -> void:
 func _show_hud(shown: bool) -> void:
 	for control in _hud:
 		control.visible = shown
+	_log_panel.visible = shown and _log_open
 
 
 func _begin_match(first: int, title: String) -> void:
@@ -705,6 +767,7 @@ func use_cheese() -> void:
 	run.cheese -= 1
 	run.cheese_eaten += 1
 	game.guard[PLAYER] = Run.CHEESE_TIMES
+	game.note("cheese", PLAYER)
 	_save_turn(PLAYER, _same_turn)
 	_status.text = tr("チーズを食べた。次の%d回は飲む量が半分") % Run.CHEESE_TIMES
 	_update_hud()
@@ -752,6 +815,7 @@ func try_player_move(p: Vector2i) -> void:
 	if skill == "bottomless" and not game.is_over() and not game.board.legal_moves(PLAYER).is_empty():
 		_begin_player_turn(true)
 	else:
+		game.end_turn(PLAYER)
 		_advance(CPU)
 
 
@@ -778,6 +842,9 @@ func _advance(color: int) -> void:
 	var generation := _generation
 	_save_turn(color, false)
 	if game.board.legal_moves(color).is_empty():
+		game.note("pass", color)
+		game.end_turn(color)
+		_update_hud()
 		_say("pass_self" if color == CPU else "pass_player")
 		_status.text = (tr("%sはパス") % tr(Opponent.NAME)) if color == CPU else tr("置けないのでパス")
 		await _wait(1.4)
@@ -807,7 +874,8 @@ func _refresh_turn() -> void:
 		_status.text = "注ぎ替える相手のグラスを選んでください"
 		_view.set_markers([], game.pour_targets(PLAYER))
 	else:
-		var text := "あなたの番（赤ワイン）" if hints else "あなたの番（酔ってヒントが見えない…）"
+		var text := ("あなたの番（白ワイン）" if player_white else "あなたの番（赤ワイン）") if hints \
+				else "あなたの番（酔ってヒントが見えない…）"
 		if selected != "":
 			text = tr("%s！ 置く場所を選んでください") % tr(Match.SKILLS[selected].name)
 		_status.text = text
@@ -827,7 +895,7 @@ func _lock_input() -> void:
 func _cpu_turn() -> void:
 	_lock_input()
 	var generation := _generation
-	_status.text = tr("%sの番（白ワイン）") % tr(Opponent.NAME)
+	_status.text = tr("%sの番（赤ワイン）" if player_white else "%sの番（白ワイン）") % tr(Opponent.NAME)
 	await _wait(0.9)
 	if generation != _generation:
 		return
@@ -861,6 +929,7 @@ func _cpu_turn() -> void:
 		await _do_move(move, CPU, skill == "toast")
 		if generation != _generation:
 			return
+	game.end_turn(CPU)
 	if not game.is_over():
 		cpu_plan = AI.plan_skill(game, CPU)
 		if cpu_plan != "":
@@ -961,7 +1030,7 @@ func _check_end() -> bool:
 	if not game.is_over():
 		return false
 	var result := game.outcome()
-	var score := tr("赤 %d － 白 %d") % [game.board.count(PLAYER), game.board.count(CPU)]
+	var score := tr("あなた %d － %s %d") % [game.board.count(PLAYER), tr(Opponent.NAME), game.board.count(CPU)]
 	var won: bool = result.winner == PLAYER
 	var knockout: bool = result.reason == "knockout"
 	if knockout:
@@ -1183,6 +1252,8 @@ func _update_hud() -> void:
 		var note: String = tr("使うと酔い+%d%%") % game.cost(PLAYER, id)
 		if drunk < skill.unlock:
 			note = tr("%d%%で解禁") % skill.unlock
+		elif game.wait_of(PLAYER, id) > 0 and selected != id:
+			note = tr("CT あと%dターン") % game.wait_of(PLAYER, id)
 		elif drunk + game.cost(PLAYER, id) >= Match.DRUNK_MAX:
 			note = tr("酔いつぶれるので不可")
 		button.text = tr("%s%s　%s") % ["▶ " if selected == id else "", tr(skill.name), note]
@@ -1193,6 +1264,39 @@ func _update_hud() -> void:
 	_item_button.visible = cheese > 0 or guard > 0
 	_item_button.text = tr("チーズ効果中（残り%d回）") % guard if guard > 0 else tr("チーズを食べる（%d個）") % cheese
 	_item_button.disabled = state != State.PLAYER_TURN or guard > 0
+	_update_log()
+
+
+func toggle_log() -> void:
+	_log_open = not _log_open
+	_log_panel.visible = _log_open
+	_update_log()
+
+
+func _update_log() -> void:
+	_log_button.text = "プレイログを閉じる" if _log_open else "プレイログを見る"
+	var lines: Array = game.history.map(_log_line)
+	_log_text.text = tr("まだ何もありません") if lines.is_empty() else "\n".join(lines)
+
+
+func _log_line(entry: Dictionary) -> String:
+	var who := _name_of(entry.color)
+	var foe := _name_of(Othello.opponent_of(entry.color))
+	var head := "%d. " % entry.turn
+	match entry.kind:
+		"skill":
+			return head + tr("%s %sを発動（自分の酔い +%d%%）") % [who, tr(Match.SKILLS[entry.id].name), roundi(entry.cost)]
+		"move":
+			var count: String = tr("%d枚返し") % entry.flipped
+			if entry.glasses != entry.flipped:
+				count += tr("（%d杯）") % entry.glasses
+			return head + tr("%s %s　%s　%sの酔い +%d%%") % [who, BoardView.cell_name(entry.pos), count, foe, roundi(entry.gain)]
+		"pour":
+			return head + tr("%s %sを注ぎ替え　%sの酔い +%d%%") % [who, BoardView.cell_name(entry.pos), foe, roundi(entry.gain)]
+		"pass":
+			return head + tr("%sはパス") % who
+		_:
+			return head + tr("%sはチーズを食べた") % who
 
 
 # --- UI ---
@@ -1233,6 +1337,17 @@ func _build_ui() -> void:
 	_picture_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_picture_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_picture.add_child(_picture_art)
+
+	_log_panel = _panel(root, Vector2(940, 170), Vector2(320, 0))
+	var log_box := VBoxContainer.new()
+	_log_panel.add_child(log_box)
+	_label(log_box, "プレイログ").add_theme_font_size_override("font_size", 16)
+	_log_text = RichTextLabel.new()
+	_log_text.custom_minimum_size = Vector2(290, 236)
+	_log_text.scroll_following = true
+	_log_text.add_theme_font_size_override("normal_font_size", 13)
+	log_box.add_child(_log_text)
+	_log_panel.visible = false
 
 	var foe := _player_panel(root, CPU, "ロゼ（白ワイン）")
 	foe.get_parent().position = Vector2(20, 16)
@@ -1291,6 +1406,9 @@ func _build_ui() -> void:
 	_preview.add_theme_font_size_override("font_size", 15)
 	_preview.add_theme_color_override("font_color", Color(1.0, 0.8, 0.35))
 	_preview.custom_minimum_size = Vector2(270, 22)
+	_log_button = _button(status_box, "プレイログを見る")
+	_log_button.add_theme_font_size_override("font_size", 14)
+	_log_button.pressed.connect(toggle_log)
 	_title_button = _button(status_box, "")
 	_title_button.add_theme_font_size_override("font_size", 14)
 	_title_button.pressed.connect(_on_title_pressed)
@@ -1346,7 +1464,8 @@ func _player_panel(parent: Control, color: int, title: String) -> VBoxContainer:
 	_hud.append(panel)
 	var box := VBoxContainer.new()
 	panel.add_child(box)
-	_label(box, title).add_theme_font_size_override("font_size", 18)
+	_titles[color] = _label(box, title)
+	_titles[color].add_theme_font_size_override("font_size", 18)
 	_counts[color] = _label(box, "")
 	_counts[color].add_theme_font_size_override("font_size", 16)
 	var bar := ProgressBar.new()

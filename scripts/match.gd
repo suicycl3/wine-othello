@@ -17,9 +17,9 @@ const DRUNK_AT := 65.0
 const HINT_LOST_AT := 80.0
 
 const SKILLS := {
-	"toast": {"name": "乾杯", "unlock": 30.0, "cost": 3.0, "ct": 3, "text": "この手で相手が飲む量が2倍"},
-	"bottomless": {"name": "底なし", "unlock": 50.0, "cost": 15.0, "ct": 4, "text": "2回続けて打つ"},
-	"pour": {"name": "注ぎ替え", "unlock": 70.0, "cost": 12.0, "ct": 4, "text": "角以外の相手のグラス1つを自分の色に"},
+	"toast": {"name": "乾杯", "unlock": 30.0, "cost": 3.0, "ct": 2, "text": "この手で相手が飲む量が2倍"},
+	"bottomless": {"name": "底なし", "unlock": 50.0, "cost": 15.0, "ct": 3, "text": "2回続けて打つ"},
+	"pour": {"name": "注ぎ替え", "unlock": 70.0, "cost": 12.0, "ct": 3, "text": "角以外の相手のグラス1つを自分の色に"},
 }
 
 var board

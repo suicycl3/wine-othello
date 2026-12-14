@@ -32,9 +32,9 @@ Pick one before placing a piece, at most one per turn. You cannot pick a skill t
 
 | Skill | Unlocks at | Your proof | CT | Effect |
 |---|---|---| --- |---|
-| Cheers | 30% | +3% | 3 | The opponent drinks double for this move |
-| Bottomless | 50% | +15% | 4 | Move twice in a row (if no second move is possible, it ends after one) |
-| Pour Over | 70% | +12% | 4 | Before your move, turn one non-corner opposing glass to your color (the opponent drinks 1) |
+| Cheers | 30% | +3% | 2 | The opponent drinks double for this move |
+| Bottomless | 50% | +15% | 3 | Move twice in a row (if no second move is possible, it ends after one) |
+| Pour Over | 70% | +12% | 3 | Before your move, turn one non-corner opposing glass to your color (the opponent drinks 1) |
 
 ### Six-Glass Match
 

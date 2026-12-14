@@ -1116,8 +1116,8 @@ msgid "朝のぐでぐで添い寝"
 msgstr "Lazy Morning Cuddle"
 
 #: scripts\main.gd
-msgid "左下のボタンで選んでから打つ。1手番に1つ。\n使うと酔いが増え、数ターン使えない（CT）。\n\n乾杯（30%〜・酔い+3%・CT3）\n　この手でロゼが飲む量が2倍\n底なし（50%〜・酔い+15%・CT4）\n　2回続けて打てる\n注ぎ替え（70%〜・酔い+12%・CT4）\n　角以外の相手のグラス1つを奪ってから打つ"
-msgstr "Pick a skill with the buttons at the bottom left, then place. One per turn.\nIt makes you drunker, then needs a cooldown (CT).\n\nCheers (30%+ / drunk +3% / CT3)\n  Rose drinks double this turn\nBottomless (50%+ / drunk +15% / CT4)\n  Take two turns in a row\nPour Over (70%+ / drunk +12% / CT4)\n  Steal one non-corner glass, then place"
+msgid "左下のボタンで選んでから打つ。1手番に1つ。\n使うと酔いが増え、数ターン使えない（CT）。\n\n乾杯（30%〜・酔い+3%・CT2）\n　この手でロゼが飲む量が2倍\n底なし（50%〜・酔い+15%・CT3）\n　2回続けて打てる\n注ぎ替え（70%〜・酔い+12%・CT3）\n　角以外の相手のグラス1つを奪ってから打つ"
+msgstr "Pick a skill with the buttons at the bottom left, then place. One per turn.\nIt makes you drunker, then needs a cooldown (CT).\n\nCheers (30%+ / drunk +3% / CT2)\n  Rose drinks double this turn\nBottomless (50%+ / drunk +15% / CT3)\n  Take two turns in a row\nPour Over (70%+ / drunk +12% / CT3)\n  Steal one non-corner glass, then place"
 
 #: scripts\main.gd
 msgid "左クリック　　　グラスを置く・ボタンを押す\nマスに合わせる　飲ませる量が分かる\n右クリック／Esc　選んだ技を取り消す\n\nロゼが技を使うときは、前の手番に予告が出る。\nカットインはクリックで飛ばせる。\n（タイトルの「設定」で短縮やなしも選べる）"

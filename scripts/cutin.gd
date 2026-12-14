@@ -166,7 +166,9 @@ func _build(by_player: bool) -> void:
 		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(edge)
 
-	var owner_label := _caption(tr("%sの%s") % [tr("あなた") if by_player else tr(Opponent.NAME), tr(Match.SKILLS[skill].name)],
+	var skill_name := tr(Match.SKILLS[skill].name)
+	var owned_by := tr("あなたの%s") % skill_name if by_player else tr("%sの%s") % [tr(Opponent.NAME), skill_name]
+	var owner_label := _caption(owned_by,
 			26, Rect2(640, 165, 600, 40))
 	owner_label.add_theme_color_override("font_color", Color(1.0, 0.93, 0.75))
 	_title = _caption(titles[stage], 64, Rect2(600, 215, 660, 100))

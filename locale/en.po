@@ -1230,3 +1230,7 @@ msgstr "%s ate cheese"
 #: scripts\result_view.gd
 msgid "グラス数"
 msgstr "Glasses"
+
+#: scripts\cutin.gd
+msgid "あなたの%s"
+msgstr "Your %s"
